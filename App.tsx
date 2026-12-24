@@ -132,55 +132,59 @@ function OrderWebView() {
   };
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+    <View style={styles.screen}>
       {loadError ? (
-        <View style={styles.center}>
-          <Text style={styles.errorTitle}>Could not open Mokanco Order</Text>
-          <Text style={styles.errorText}>{loadError}</Text>
-          <Pressable style={styles.retryButton} onPress={reload}>
-            <Text style={styles.retryText}>Try again</Text>
-          </Pressable>
-        </View>
+        <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+          <View style={styles.center}>
+            <Text style={styles.errorTitle}>Could not open Mokanco Order</Text>
+            <Text style={styles.errorText}>{loadError}</Text>
+            <Pressable style={styles.retryButton} onPress={reload}>
+              <Text style={styles.retryText}>Try again</Text>
+            </Pressable>
+          </View>
+        </SafeAreaView>
       ) : (
-        <View style={styles.webviewWrap}>
-          <WebView
-            ref={webViewRef}
-            source={{uri: sourceUrl}}
-            style={styles.webview}
-            originWhitelist={['https://*', 'http://*']}
-            javaScriptEnabled
-            domStorageEnabled
-            sharedCookiesEnabled
-            thirdPartyCookiesEnabled
-            cacheEnabled
-            allowsBackForwardNavigationGestures
-            setSupportMultipleWindows
-            mediaPlaybackRequiresUserAction={false}
-            allowsInlineMediaPlayback
-            mixedContentMode="compatibility"
-            onNavigationStateChange={onNavigationStateChange}
-            onOpenWindow={onOpenWindow}
-            onError={onError}
-            onLoadEnd={() => setPageReady(true)}
-            onHttpError={event => {
-              if (event.nativeEvent.statusCode >= 500) {
-                setLoadError(
-                  `The order page returned an error (${event.nativeEvent.statusCode}).`,
-                );
-              }
-            }}
-            onShouldStartLoadWithRequest={request => {
-              if (isWebUrl(request.url) || request.url === 'about:blank') {
-                return true;
-              }
-              Linking.openURL(request.url).catch(() => undefined);
-              return false;
-            }}
-          />
+        <>
+          <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+            <WebView
+              ref={webViewRef}
+              source={{uri: sourceUrl}}
+              style={styles.webview}
+              originWhitelist={['https://*', 'http://*']}
+              javaScriptEnabled
+              domStorageEnabled
+              sharedCookiesEnabled
+              thirdPartyCookiesEnabled
+              cacheEnabled
+              allowsBackForwardNavigationGestures
+              setSupportMultipleWindows
+              mediaPlaybackRequiresUserAction={false}
+              allowsInlineMediaPlayback
+              mixedContentMode="compatibility"
+              onNavigationStateChange={onNavigationStateChange}
+              onOpenWindow={onOpenWindow}
+              onError={onError}
+              onLoadEnd={() => setPageReady(true)}
+              onHttpError={event => {
+                if (event.nativeEvent.statusCode >= 500) {
+                  setLoadError(
+                    `The order page returned an error (${event.nativeEvent.statusCode}).`,
+                  );
+                }
+              }}
+              onShouldStartLoadWithRequest={request => {
+                if (isWebUrl(request.url) || request.url === 'about:blank') {
+                  return true;
+                }
+                Linking.openURL(request.url).catch(() => undefined);
+                return false;
+              }}
+            />
+          </SafeAreaView>
           {showSplash ? <BrandSplash key={splashCycle} /> : null}
-        </View>
+        </>
       )}
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -188,9 +192,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: '#ffffff',
-  },
-  webviewWrap: {
-    flex: 1,
   },
   webview: {
     flex: 1,
