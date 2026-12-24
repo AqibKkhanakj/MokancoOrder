@@ -15,9 +15,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchBackground" translatesAutoresizingMaskIntoConstraints="NO" id="bg1-La-unch">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                            </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="LaunchLogo" translatesAutoresizingMaskIntoConstraints="NO" id="lg1-La-unch">
                                 <rect key="frame" x="117.5" y="272" width="140" height="123"/>
                                 <constraints>
@@ -26,12 +23,8 @@
                                 </constraints>
                             </imageView>
                         </subviews>
-                        <color key="backgroundColor" red="0.7411764705882353" green="0.5215686274509804" blue="0.2823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.9647058823529412" green="0.9450980392156862" blue="0.9098039215686274" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="bg1-La-unch" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="bgT-La-unch"/>
-                            <constraint firstItem="bg1-La-unch" firstAttribute="bottom" secondItem="Ze5-6b-2t3" secondAttribute="bottom" id="bgB-La-unch"/>
-                            <constraint firstItem="bg1-La-unch" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="bgL-La-unch"/>
-                            <constraint firstItem="bg1-La-unch" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="bgR-La-unch"/>
                             <constraint firstItem="lg1-La-unch" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="lgX-La-unch"/>
                             <constraint firstItem="lg1-La-unch" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="lgY-La-unch"/>
                         </constraints>
@@ -44,7 +37,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="LaunchBackground" width="1290" height="2796"/>
         <image name="LaunchLogo" width="140" height="123"/>
     </resources>
 </document>

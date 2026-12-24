@@ -3,11 +3,6 @@
     <item android:drawable="@color/splash_background" />
     <item>
         <bitmap
-            android:gravity="fill"
-            android:src="@drawable/splash_background" />
-    </item>
-    <item>
-        <bitmap
             android:gravity="center"
             android:src="@drawable/splash_logo" />
     </item>

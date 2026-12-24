@@ -10,7 +10,6 @@ import {
   Animated,
   BackHandler,
   Easing,
-  ImageBackground,
   Linking,
   Platform,
   Pressable,
@@ -54,16 +53,13 @@ function BrandSplash() {
   });
 
   return (
-    <ImageBackground
-      source={require('./assets/branding/splash-background.jpg')}
-      style={styles.splash}
-      resizeMode="cover">
+    <View style={styles.splash}>
       <Animated.Image
-        source={require('./assets/branding/splash-logo-light.png')}
+        source={require('./assets/branding/splash-logo.png')}
         style={[styles.splashLogo, {transform: [{rotate}]}]}
         resizeMode="contain"
       />
-    </ImageBackground>
+    </View>
   );
 }
 
@@ -204,7 +200,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#BD8548',
+    backgroundColor: '#F6F1E8',
   },
   splashLogo: {
     width: 140,
